@@ -14,15 +14,14 @@ public sealed class ListDostavljacQueryHandler(IAppDbContext ctx)
             q = q.Where(x => x.Naziv.ToLower().Contains(s));
         }
 
-
         var projectedQuery = q.OrderBy(x => x.Naziv)
             .Select(x => new ListDostavljacQueryDto
             {
                 Id = x.Id,
                 Naziv = x.Naziv,
                 Kod = x.Kod,
-                Tip=x.Tip,
-                Aktivan=x.Aktivan
+                Tip= x.Tip,
+                Aktivan= x.Aktivan,
             });
 
         return await PageResult<ListDostavljacQueryDto>.FromQueryableAsync(projectedQuery, request.Paging, ct);

@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Market.Infrastructure.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20260625171441_add-dostavljaci")]
+    [Migration("20260926233831_add-dostavljaci")]
     partial class adddostavljaci
     {
         /// <inheritdoc />
@@ -215,13 +215,16 @@ namespace Market.Infrastructure.Migrations
 
                     b.Property<string>("Naziv")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<int>("Tip")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Kod")
+                        .IsUnique();
 
                     b.ToTable("Dostavljaci", (string)null);
                 });

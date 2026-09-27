@@ -1,4 +1,6 @@
-﻿using Market.Application.Modules.Catalog.Dostavljaci.Commands.Create;
+﻿
+
+using Market.Application.Modules.Catalog.Dostavljaci.Commands.Create;
 using Market.Application.Modules.Catalog.Dostavljaci.Commands.Delete;
 using Market.Application.Modules.Catalog.Dostavljaci.Commands.Update;
 using Market.Application.Modules.Catalog.Dostavljaci.Queries.GetById;
@@ -39,8 +41,8 @@ public class DostavljaciController(ISender sender) : ControllerBase
     [AllowAnonymous]
     public async Task<GetDostavljacByIdQueryDto> GetById(int id, CancellationToken ct)
     {
-        var category = await sender.Send(new GetDostavljacByIdQuery { Id = id }, ct);
-        return category; // if NotFoundException -> 404 via middleware
+        var entity = await sender.Send(new GetDostavljacByIdQuery { Id = id }, ct);
+        return entity; // if NotFoundException -> 404 via middleware
     }
 
     [HttpGet]

@@ -1,6 +1,7 @@
 using Market.Application.Abstractions;
 using Market.Domain.Entities.Sales;
 using Market.Domain.Entities.Fakture;
+using Market.Infrastructure.Database.Configurations.Dostavljaci;
 using Market.Domain.Entities.Dostavljaci;
 
 namespace Market.Infrastructure.Database;

@@ -27,5 +27,8 @@ public class DostavljacConfiguration : IEntityTypeConfiguration<DostavljacEntity
             .Property(x => x.Aktivan)
             .IsRequired();
 
+        builder
+            .HasIndex(x => x.Kod).IsUnique();
+
     }
 }

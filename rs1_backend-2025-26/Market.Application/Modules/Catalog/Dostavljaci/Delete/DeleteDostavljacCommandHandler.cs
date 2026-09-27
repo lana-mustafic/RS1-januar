@@ -7,14 +7,15 @@ public class DeleteDostavljacCommandHandler(IAppDbContext _context, IAppCurrentU
         if (_appCurrentUser.UserId is null)
             throw new MarketBusinessRuleException("123", "Korisnik nije autentifikovan.");
 
-        var dto = await _context.Dostavljaci
+        var entity = await _context.Dostavljaci
             .FirstOrDefaultAsync(x => x.Id == request.Id, cancellationToken);
 
-        if (dto is null)
+        if (entity is null)
             throw new MarketNotFoundException("Dostavljac nije pronađen.");
 
-        _context.Dostavljaci.Remove(dto);
+        _context.Dostavljaci.Remove(entity);
         await _context.SaveChangesAsync(cancellationToken);
+
         return Unit.Value;
     }
 }

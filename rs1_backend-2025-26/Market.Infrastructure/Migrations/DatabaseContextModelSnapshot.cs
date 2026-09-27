@@ -212,13 +212,16 @@ namespace Market.Infrastructure.Migrations
 
                     b.Property<string>("Naziv")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<int>("Tip")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Kod")
+                        .IsUnique();
 
                     b.ToTable("Dostavljaci", (string)null);
                 });

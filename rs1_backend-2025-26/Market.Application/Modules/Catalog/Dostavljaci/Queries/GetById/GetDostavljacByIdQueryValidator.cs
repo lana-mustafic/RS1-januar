@@ -4,6 +4,6 @@ public sealed class GetDostavljacByIdQueryValidator : AbstractValidator<GetDosta
 {
     public GetDostavljacByIdQueryValidator()
     {
-        RuleFor(x => x.Id).GreaterThan(0).WithMessage("Id mora biti pozitivna nula.");
+        RuleFor(x => x.Id).GreaterThan(0).WithMessage("Id mora biti pozitivna vrijednost.");
     }
 }
